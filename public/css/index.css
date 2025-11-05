@@ -1,0 +1,25 @@
+.hero-title {
+  position: relative;
+  font-weight: 900;
+  font-size: 4.5rem;
+  color: #fff; /* color principal */
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+/* eliminamos los pseudo-elementos por ahora */
+.hero-title::before,
+.hero-title::after {
+  content: none;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 10px 0;
+  background: rgba(0,0,0,0.5); /* semitransparente */
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+}

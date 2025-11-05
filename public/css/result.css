@@ -1,0 +1,47 @@
+.result-container {
+  padding-top: 5rem;
+  max-width: 700px;
+}
+
+.result-image {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 8px;
+  margin: 2rem 0;
+  border: 1px solid #333;
+}
+
+.result-answers {
+  text-align: left;
+  background: #111;
+  padding: 1.5rem 2rem;
+  border-radius: 5px;
+  border: 1px solid #222;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.result-answers h3 {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+}
+
+.result-answers p {
+  font-size: 1rem;
+  color: #eee;
+  line-height: 1.6;
+
+  overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+.result-answers p strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.result-container form {
+  margin-top: 2rem;
+}

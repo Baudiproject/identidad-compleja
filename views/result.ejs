@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tu Creación</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/result.css"> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+    <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+    <% } %>
+    <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+
+  <div class="container result-container">
+    <p>Así me imagino que sos vos.</p>
+    
+    <img src="/uploads/<%= filename %>" alt="Imagen glitcheada" class="result-image">
+    
+    <div class="result-answers">
+      <h3>Tus Respuestas:</h3>
+      <p><strong>Privada:</strong> <%= q1 %></p>
+      <p><strong>Pública:</strong> <%= q2 %></p>
+      <p><strong>Rol:</strong> <%= q3 %></p>
+    </div>
+
+    <div class="button-container">
+    
+    <form action="/upload" method="GET" class="regenerate-form">
+        <input type="hidden" name="q1" value="<%= q1 %>">
+        <input type="hidden" name="q2" value="<%= q2 %>">
+        <input type="hidden" name="q3" value="<%= q3 %>">
+        <button type="submit" class="button button-secondary">
+            Probar de nuevo
+        </button>
+    </form>
+    
+    <form action="/confirm-upload" method="POST" class="confirm-form">
+        <input type="hidden" name="filename" value="<%= filename %>">
+        <input type="hidden" name="q1" value="<%= q1 %>">
+        <input type="hidden" name="q2" value="<%= q2 %>">
+        <input type="hidden" name="q3" value="<%= q3 %>">
+        <input type="hidden" name="brightness" value="<%= brightness %>">
+        <button type="submit" class="button">
+            Añadir a la Galería
+        </button>
+    </form>
+
+</div>
+
+<style>
+    .button-container {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    .button-secondary {
+        background: none;
+        border: 2px solid #555;
+        color: #999;
+    }
+    .button-secondary:hover {
+        background: #222;
+        border-color: #555;
+        color: #fff;
+    }
+</style>
+  </div>
+
+</body>
+</html>

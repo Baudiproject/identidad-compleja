@@ -1,0 +1,65 @@
+/* public/css/galeria.css */
+
+.gallery-container {
+  padding-top: 5rem;
+  max-width: 1200px; /* Damos más ancho a la galería */
+  width: 90%;
+  margin: 0 auto;
+}
+
+.gallery-container .page-title {
+  margin-bottom: 0.5rem;
+}
+
+.gallery-container p {
+  margin-bottom: 2.5rem;
+  font-size: 1.1rem;
+}
+
+/* El contenedor Masonry */
+.gallery-masonry {
+  /* Define el número de columnas */
+  column-count: 3; 
+  column-gap: 15px; /* Espacio entre columnas */
+}
+
+/* Cada imagen individual */
+.gallery-item {
+  display: inline-block; /* Necesario para que funcione el column-count */
+  width: 100%;
+  margin-bottom: 15px; /* Espacio vertical entre imágenes */
+  
+  /* La magia de Masonry: Evita que una imagen se parta entre dos columnas */
+  break-inside: avoid; 
+}
+
+/* Estilo de la imagen dentro del item */
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block; /* Elimina espacios en blanco extra */
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.15);
+}
+
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* Para tablets (2 columnas) */
+@media (max-width: 900px) {
+  .gallery-masonry {
+    column-count: 2;
+  }
+}
+
+/* Para celulares (1 columna) */
+@media (max-width: 500px) {
+  .gallery-masonry {
+    column-count: 1;
+  }
+}

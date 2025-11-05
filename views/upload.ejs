@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Identidad Compleja</title>
+  
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/upload.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+  </script>
+</head>
+<body>
+  
+ <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+    <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+    <% } %>
+    <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+
+  <div class="container upload-container">
+    
+    <h1 class="page-title">Crea tu Identidad</h1>
+
+    <div class="head-container">
+        <canvas id="headCanvas"></canvas>
+    </div>
+    
+    <form id="glitchForm" action="/upload-glitch" method="POST" enctype="multipart/form-data">
+        <div class="form-stepper">
+            <div class="form-step active-step">
+                <h2 class="step-title">Paso 1: Identidad Privada</h2>
+                <p class="question-text">¿Cómo te definís cuando no hay nadie mirando?</p>
+                <input type="text" name="q1" class="question-input" placeholder="Escribe aquí..." value="<%= q1 %>" required>
+                <button type="button" class="button btn-next">Siguiente</button>
+            </div>
+            <div class="form-step">
+                <h2 class="step-title">Paso 2: Identidad Pública</h2>
+                <p class="question-text">¿Cómo crees que los demás te ven o te definen?</p>
+                <input type="text" name="q2" class="question-input" placeholder="Escribe aquí..." value="<%= q2 %>" required>
+                <button type="button" class="button btn-next">Siguiente</button>
+            </div>
+            <div class="form-step">
+                <h2 class="step-title">Paso 3: Conformidad</h2>
+                <p class="question-text">¿Estás conforme con el rol que ocupas en tu entorno?</p>
+                <input type="text" name="q3" class="question-input" placeholder="Escribe aquí..." value="<%= q3 %>" required>
+                <button type="button" class="button btn-next">Siguiente</button>
+            </div>
+            <div class="form-step">
+                <h2 class="step-title">Paso 4: Elige tu imagen</h2>
+                <p class="question-text">Elige la foto que más te identifique.</p>
+                <input type="file" name="photo" id="photoInput" accept="image/*" required>
+                <button type="submit" class="button">Siguiente</button>
+            </div>
+        </div>
+    </form>
+  </div>
+
+  <script src="/js/upload.js"></script>
+  
+  <script type="module" src="/js/headLoader.js"></script>
+
+</body>
+</html>

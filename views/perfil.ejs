@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Perfil - <%= user.username %></title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/galeria.css">
+  <link rel="stylesheet" href="/css/perfil.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+    <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+    <% } %>
+    <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+
+  <div class="container profile-container">
+    <div class="profile-box">
+      <h2>Mi Perfil</h2>
+      <p>Nombre de usuario actual: <strong><%= user.username %></strong></p>
+      <p>Rol: <strong><%= user.role %></strong></p>
+
+      <button type="button" class="button" id="toggleEditForms">
+        Editar Perfil
+      </button>
+
+      <div id="editFormsContainer" class="edit-section">
+        
+        <hr class="form-divider"> 
+        
+        <form action="/update-username" method="POST" class="edit-form">
+          <label for="newUsername">Cambiar nombre de usuario:</label>
+          <input type="text" id="newUsername" name="newUsername" placeholder="Escribí tu nuevo nombre" required>
+          <button type="submit" class="button edit-button">Actualizar Nombre</button>
+        </form>
+        
+        <hr class="form-divider">
+        
+        <form action="/update-password" method="POST" class="edit-form">
+          <label for="currentPassword">Cambiar contraseña:</label>
+          <input type="password" id="currentPassword" name="currentPassword" placeholder="Contraseña actual" required>
+          <input type="password" id="newPassword" name="newPassword" placeholder="Contraseña nueva" required>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirmar contraseña nueva" required>
+          <button type="submit" class="button edit-button">Actualizar Contraseña</button>
+        </form>
+
+      </div> </div>
+  </div>
+
+  <div class="container gallery-container">
+    <h1 class="page-title">Mis Creaciones</h1>
+    <p>Aquí podés ver y administrar las imágenes que subiste.</p>
+    
+    <div class="gallery-masonry">
+      
+      <% if (uploads.length === 0) { %>
+        <p>Todavía no subiste ninguna imagen. ¡Andá a "Crear"!</p>
+      <% } %>
+
+      <% uploads.forEach(upload => { %>
+        <div class="gallery-item">
+          <img src="/uploads/<%= upload.filename %>" alt="Arte glitcheado">
+          
+          <form action="/delete-upload" method="POST" class="delete-form" onsubmit="return confirm('¿Estás seguro de que querés borrar esta imagen?');">
+            <input type="hidden" name="uploadId" value="<%= upload.id %>">
+            <input type="hidden" name="filename" value="<%= upload.filename %>">
+            <button type="submit" class="delete-button">Borrar</button>
+          </form>
+
+        </div>
+      <% }); %>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleButton = document.getElementById('toggleEditForms');
+      const formsContainer = document.getElementById('editFormsContainer');
+
+      if (toggleButton && formsContainer) {
+        toggleButton.addEventListener('click', () => {
+          formsContainer.classList.toggle('is-visible');
+          if (formsContainer.classList.contains('is-visible')) {
+            toggleButton.textContent = 'Cerrar Edición';
+          } else {
+            toggleButton.textContent = 'Editar Perfil';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

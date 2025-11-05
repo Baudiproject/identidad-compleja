@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sitio Colaborativo</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+    <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+    <% } %>
+    <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+
+  <div class="container">
+    <%- body %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería Colaborativa</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/galeria.css"> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+    <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+    <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+    <% if (user && user.role === 'admin') { %>
+      <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+    <% } %>
+    <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </nav>
+
+  <div class="container gallery-container">
+    <h1 class="page-title">Galería</h1>
+    <p>Explora las creaciones de la comunidad.</p>
+    
+    <div class="gallery-masonry">
+      <% uploads.forEach(upload => { %>
+        
+        <div class="gallery-item">
+          <img src="/uploads/<%= upload.filename %>" alt="Arte glitcheado">
+        </div>
+
+      <% }); %>
+    </div>
+  </div>
+
+</body>
+</html>

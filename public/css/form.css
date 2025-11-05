@@ -1,0 +1,73 @@
+/* public/css/form.css */
+
+.form-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.form-container .page-title {
+    margin-bottom: 1rem;
+}
+
+/* Reutilizamos la clase de perfil.css */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.edit-form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Input estilo "línea" */
+.form-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #555;
+    padding: 10px 5px;
+    font-size: 1.1rem;
+    color: #fff;
+    outline: none;
+}
+.form-input:focus {
+    border-bottom-color: #fff;
+}
+
+/* El botón de login/registro */
+.edit-form .button {
+    margin-top: 1rem;
+    background-color: #fff;
+    border-color: #fff;
+    color: #000;
+}
+.edit-form .button:hover {
+    background-color: #999;
+    border-color: #999;
+}
+
+/* El link para ir entre páginas */
+.form-link {
+    margin-top: 1rem;
+}
+.form-link p {
+    color: #777;
+    font-size: 0.9rem;
+}
+.form-link a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+}

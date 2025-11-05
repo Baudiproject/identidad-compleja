@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Identidad Compleja</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/form.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav id="side-menu">
+    <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+    </nav>
+
+  <div class="container form-container">
+    <h1 class="page-title">Ingresar</h1>
+    
+    <form action="/login" method="POST" class="edit-form">
+      <label for="username">Usuario:</label>
+      <input type="text" name="username" class="form-input" required>
+      
+      <label for="password">Contraseña:</label>
+      <input type="password" name="password" class="form-input" required>
+      
+      <button type="submit" class="button">Entrar</button>
+    </form>
+    
+    <div class="form-link">
+      <p>¿No tenés una cuenta? <a href="/register">Registrate acá</a></p>
+    </div>
+
+  </div>
+</body>
+</html>

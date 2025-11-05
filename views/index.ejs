@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Identidad Compleja</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    
+    <nav id="side-menu">
+        <a href="/" title="Inicio"><i class="fa-solid fa-house"></i></a>
+        <a href="/upload" title="Crear"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+        <a href="/galeria" title="Galería"><i class="fa-solid fa-images"></i></a>
+        <a href="/perfil" title="Perfil"><i class="fa-solid fa-user"></i></a>
+        <% if (user && user.role === 'admin') { %>
+          <a href="/admin" title="Admin"><i class="fa-solid fa-gear"></i></a>
+        <% } %>
+        <a href="/logout" title="Salir"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </nav>
+
+    <main class="hero-section">
+        <div class="container">
+            <h1 class="hero-title" data-text="IDENTIDAD COMPLEJA">IDENTIDAD COMPLEJA</h1>
+            <p class="hero-subtitle">Un espacio donde tu identidad se transforma en arte digital.</p>
+            
+            <div class="head-container">
+                <canvas id="headCanvas"></canvas>
+            </div>
+            
+            <a href="/upload" class="button">INICIAR</a>
+        </div>
+    </main>
+    
+    <div id="carousel-overlay">
+        <button id="carousel-close" title="Cerrar">&times;</button>
+        <button id="carousel-prev" class="carousel-nav" title="Anterior">&#10094;</button>
+        <div class="carousel-content">
+            <img id="carousel-img" src="" alt="Imagen de galería">
+        </div>
+        <button id="carousel-next" class="carousel-nav" title="Siguiente">&#10095;</button>
+    </div>
+
+    <script src="/js/index.js"></script> 
+    <script type="module" src="/js/headLoader.js"></script> 
+
+    <script>
+        // Referencias a los elementos del DOM
+        const overlay = document.getElementById('carousel-overlay');
+        const imgElement = document.getElementById('carousel-img');
+        const prevButton = document.getElementById('carousel-prev');
+        const nextButton = document.getElementById('carousel-next');
+        const closeButton = document.getElementById('carousel-close');
+
+        // Variables globales para el carrusel
+        let currentCarouselIndex = 0;
+        let allCarouselImages = [];
+
+        // --- (Las funciones se quedan igual) ---
+
+        window.showCarousel = (startIndex, imagesArray) => {
+            if (imagesArray.length === 0) return;
+            currentCarouselIndex = startIndex;
+            allCarouselImages = imagesArray;
+            updateCarouselImage();
+            overlay.classList.add('is-visible');
+            if (window.ThreeJSApp && window.ThreeJSApp.resetHover) {
+                window.ThreeJSApp.resetHover();
+            }
+        };
+
+        function closeCarousel() {
+            overlay.classList.remove('is-visible');
+        }
+
+        function updateCarouselImage() {
+            const imageData = allCarouselImages[currentCarouselIndex];
+            if (imageData) {
+                imgElement.src = `/uploads/${imageData.filename}`;
+            }
+        }
+
+        function nextImage() {
+            currentCarouselIndex++;
+            if (currentCarouselIndex >= allCarouselImages.length) {
+                currentCarouselIndex = 0;
+            }
+            updateCarouselImage();
+        }
+
+        function prevImage() {
+            currentCarouselIndex--;
+            if (currentCarouselIndex < 0) {
+                currentCarouselIndex = allCarouselImages.length - 1;
+            }
+            updateCarouselImage();
+        }
+
+        // Asignamos los eventos a los botones
+        closeButton.addEventListener('click', closeCarousel);
+        nextButton.addEventListener('click', nextImage);
+        prevButton.addEventListener('click', prevImage);
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('is-visible')) {
+                closeCarousel();
+            }
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* upload.css (con efecto REVEAL) */
+
+.upload-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
+    gap: 2rem;
+}
+
+.head-container {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+#headCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.form-stepper {
+    width: 100%;
+    max-width: 600px;
+    min-height: 200px; 
+}
+
+.form-step {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.form-step.active-step {
+    display: flex;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.step-title {
+    display: none;
+}
+
+/* --- 👇 AQUÍ ESTÁ LA MAGIA DEL REVELADO 👇 --- */
+
+/* La pregunta */
+.question-text {
+    font-size: 1.5rem;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 1rem;
+    
+    /* Evita que el texto se parta en dos líneas */
+    white-space: nowrap; 
+
+    /* Por defecto, el texto está invisible (recortado) */
+    clip-path: inset(0 100% 0 0);
+}
+
+/* La clase que dispara la animación */
+.question-text.is-revealing {
+    /* Aplica la animación 'reveal-effect' */
+    animation: reveal-effect 1.7s ease-out forwards;
+}
+
+/* La animación que mueve el 'clip-path' */
+@keyframes reveal-effect {
+    from {
+        clip-path: inset(0 100% 0 0); /* Totalmente oculto */
+    }
+    to {
+        clip-path: inset(0 0 0 0); /* Totalmente visible */
+    }
+}
+
+/* --- FIN DE LA MAGIA --- */
+
+
+/* El input de texto */
+.question-input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #555;
+    border-radius: 0;
+    padding: 10px 5px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    font-size: 1.2rem;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 2.5rem;
+
+    color: #fff;
+}
+
+.question-input:focus {
+    border-bottom-color: #fff;
+}
+
+input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #555;
+    background: #111;
+    border-radius: 5px;
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

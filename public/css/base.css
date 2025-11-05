@@ -1,0 +1,289 @@
+/* --- ESTILO BASE --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- TITULOS --- */
+h1, h2 {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* --- SUBTITULO --- */
+p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+/* --- BOTONES --- */
+button, a.button {
+  background: none;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+button:hover, a.button:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* --- HEADER O MENÚ --- */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  padding: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 1000;
+}
+
+header a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+header a:hover {
+  color: #888;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  text-align: center;
+}
+
+/*NAV*/
+/* Menú lateral colapsado */
+#side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 60px;              /* ancho colapsado */
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  transition: width 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+/* Al pasar el cursor, se expande */
+#side-menu:hover {
+  width: 200px;             /* ancho expandido */
+  background: rgba(0,0,0,0.9);
+}
+
+/* Links estilo icono + texto oculto */
+#side-menu a {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 15px 10px;
+  font-weight: 500;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 0.3s, padding 0.3s;
+}
+
+#side-menu a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Mostrar texto solo cuando el menú está expandido */
+#side-menu a::after {
+  content: attr(title);
+  margin-left: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#side-menu:hover a::after {
+  opacity: 1;
+}
+
+/*colo*/
+/* Menú lateral colapsado */
+#side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 60px; /* ancho colapsado */
+  background: rgba(30, 30, 30, 0.7); /* más claro que el fondo general */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  transition: width 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+  backdrop-filter: blur(4px); /* opcional: da sensación de vidrio */
+}
+
+/* Al pasar el cursor, se expande */
+#side-menu:hover {
+  width: 200px; /* ancho expandido */
+  background: rgba(40, 40, 40, 0.9);
+}
+
+/* Links */
+#side-menu a {
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 15px 10px;
+  font-weight: 500;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 0.3s, padding 0.3s;
+}
+
+#side-menu a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Texto de cada enlace */
+#side-menu a::after {
+  content: attr(title);
+  margin-left: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Mostrar texto solo cuando se expande */
+#side-menu:hover a::after {
+  opacity: 1;
+}
+
+.head-container {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo para la cabeza */
+    height: 600px;    /* Altura fija para la cabeza */
+    margin: 1rem auto 2rem; /* Centrado y con margen inferior */
+    position: relative; /* Para que el canvas se ajuste a él */
+}
+
+/* El canvas 3D */
+#headCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- ESTILOS DEL CARRUSEL --- */
+
+/* El fondo oscuro */
+#carousel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000; /* Por encima de todo */
+    
+    /* Oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+    
+    transition: opacity 0.3s ease;
+    
+    /* Para centrar la imagen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Clase que añade JS para mostrarlo */
+#carousel-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* La imagen grande */
+#carousel-img {
+    max-width: 80vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 2px solid #333;
+}
+
+/* Botón de Cerrar (X) */
+#carousel-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    color: #888;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+#carousel-close:hover {
+    color: #fff;
+}
+
+/* Botones de Navegación (Flechas) */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.3);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.carousel-nav:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+#carousel-prev { left: 20px; }
+#carousel-next { right: 20px; }
